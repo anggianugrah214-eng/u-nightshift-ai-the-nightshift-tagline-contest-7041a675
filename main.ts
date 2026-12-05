@@ -23,6 +23,10 @@ if (
   console.error(`Line is ${LINE.length} characters / ${LINE.split(/\s+/).length} words, outside the gate.`);
   process.exit(1);
 }
+if (!LINE.startsWith("Nightshift") || !LINE.includes("x402")) {
+  console.error("Tagline must name Nightshift and the x402 economy it measures.");
+  process.exit(1);
+}
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
